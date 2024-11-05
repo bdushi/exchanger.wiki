@@ -1,3 +1,6 @@
+# This method calculate the total value for each converted currency
+
+
 `override suspend fun exchange(): Flow<List<Exchange>> {`
         `return transactionDataSource`
             `.transaction()`
