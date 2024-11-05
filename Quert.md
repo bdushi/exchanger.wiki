@@ -30,7 +30,7 @@
 `GROUP BY`
 `b.currency`
 `UNION ALL`
-`###Second part: Get balances for currencies present only in the Transaction table`
+--Second part: Get balances for currencies present only in the Transaction table
 `SELECT`
 `t.currency AS currency,`
 `ABS(`
