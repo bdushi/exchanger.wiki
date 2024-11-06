@@ -54,14 +54,14 @@ override suspend fun exchange(): Flow<List<Exchange>> {
             .combine(
                 flowOf(balanceDataSource.balance())
             ) { transactions, balance ->
-                // Initialize a map to keep track of final balances for each currency
+                --Initialize a map to keep track of final balances for each currency
                 val finalBalances = mutableMapOf<String, Double>()
-                // Initialize the balance for the single currency
+                --Initialize the balance for the single currency
                 balance.let {
                     finalBalances[it.currency] =
                         it.amount  // Set initial balance for the single currency
                 }
-                // Process transactions
+                --Process transactions
                 for (transaction in transactions) {
                     when (transaction.type) {
                         Type.SELL -> {
@@ -78,7 +78,7 @@ override suspend fun exchange(): Flow<List<Exchange>> {
                     }
                 }
 
-                // Convert the final balances map to a list of Exchange objects
+                --Convert the final balances map to a list of Exchange objects
                 finalBalances.map { Exchange(it.value, it.key, 0.0) }
             }
     }
